@@ -218,7 +218,7 @@
     resultValue.textContent = `${formatNum(mass)} g`;
     resultSteps.textContent = `M(${formatNum(v)}) = ${formatNum(c)} g/L × ${formatNum(v)} L = ${formatNum(mass)} g`;
     resultInterpretation.textContent =
-      `Interpretación: para preparar ${formatNum(v)} litros de solución a ${formatNum(c)} g/L, la analista debe pesar ${formatNum(mass)} gramos de producto y completar con agua hasta llegar a ${formatNum(v)} litros.`;
+      `Interpretación: para preparar ${formatNum(v)} litros de solución de una concentración ${formatNum(c)} de  g/L de reactivo quimico, la analista debe pesar ${formatNum(mass)} gramos de reactivo y aforar con agua hasta llegar a ${formatNum(v)} litros.`;
 
     renderTable(c, v);
     drawChart(c, v, mass);
