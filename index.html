@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Más allá de la Fórmula | Preparación de Soluciones Químicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Más allá de la Fórmula · Matemática Aplicada y Desarrollo Web</p>
+      <h1>Calculadora de Mezclas para Laboratorio Químico</h1>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- 1. Simulador (arriba a la izquierda) -->
+    <section class="card" aria-labelledby="simulador-title">
+      <h2 id="simulador-title">1. Calcular gramos a pesar</h2>
+
+      <form id="calc-form" novalidate>
+        <div class="field">
+          <label for="input-c">Concentración de la receta <code>C</code> <span class="unit-badge">g/L</span></label>
+          <input type="number" id="input-c" step="1" min="1" max="200" value="10" required>
+          <small class="hint">Ejemplo: 10 significa 10 gramos por cada litro (rango: 1 a 200 g/L).</small>
+        </div>
+
+        <div class="field">
+          <label for="input-v">Litros a preparar <code>V</code> <span class="unit-badge">L</span></label>
+          <input type="number" id="input-v" step="0.5" min="0.5" max="10" value="4" required>
+          <small class="hint">Debe ser mayor que 0 y máximo 10 litros.</small>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">Ejemplos rápidos:</span>
+          <button type="button" class="btn-secondary" data-preset="small">Poca mezcla (2 L)</button>
+          <button type="button" class="btn-secondary" data-preset="mid">Turno normal (4 L)</button>
+          <button type="button" class="btn-secondary" data-preset="max">Bidón lleno (10 L)</button>
+          <button type="button" class="btn-warn" data-preset="error">Probar error (-2 L)</button>
+        </div>
+      </form>
+
+      <div id="validation-alert" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="result-panel" class="result-box">
+        <div class="result-main">
+          <span class="result-label">Debes pesar en la balanza:</span>
+          <strong id="result-value" class="result-number">40 g</strong>
+        </div>
+        <p id="result-steps" class="math-steps"></p>
+        <p id="result-interpretation" class="interpretation"></p>
+      </div>
+    </section>
+
+    <!-- 2. Gráfica y tabla (arriba a la derecha) -->
+    <section class="card" aria-labelledby="grafica-title">
+      <h2 id="grafica-title">2. Gráfico y tabla de valores</h2>
+      <div class="canvas-wrap">
+        <canvas id="chart-canvas" width="640" height="390" aria-label="Gráfico de gramos versus litros"></canvas>
+      </div>
+      <p id="chart-caption" class="chart-caption"></p>
+
+      <h3>Tabla rápida de referencia</h3>
+      <div class="table-wrap">
+        <table class="values-table">
+          <thead>
+            <tr>
+              <th>Volumen V (L)</th>
+              <th>Masa a pesar M (g)</th>
+            </tr>
+          </thead>
+          <tbody id="values-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Variables del modelo -->
+    <section class="card full-width" aria-labelledby="modelo-title">
+      <h2 id="modelo-title">3. Variables, unidades y límites del modelo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Letra</th>
+              <th>Qué significa</th>
+              <th>Unidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Variable independiente</td>
+              <td><code>V</code></td>
+              <td>Volumen de mezcla a preparar</td>
+              <td>Litros (L)</td>
+            </tr>
+            <tr>
+              <td>Variable dependiente</td>
+              <td><code>M</code></td>
+              <td>Masa de producto que se debe pesar</td>
+              <td>Gramos (g)</td>
+            </tr>
+            <tr>
+              <td>Parámetro fijo por receta</td>
+              <td><code>C</code></td>
+              <td>Concentración (gramos por cada litro)</td>
+              <td>g/L</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="formula-banner">
+        <div><strong>Fórmula:</strong> <code>M(V) = C · V</code></div>
+        <div><strong>Dominio válido:</strong> <code>0 &lt; V ≤ 10 L</code> (capacidad máxima del bidón de preparación)</div>
+      </div>
+      <p class="note">
+        <strong>Nota de modelación:</strong> En la entrevista se explica la relación proporcional entre los litros
+        preparados y los gramos a pesar. El valor inicial (<code>10 g/L</code> y tope de <code>10 L</code>) es un
+        <em>supuesto ilustrativo</em> de laboratorio.
+      </p>
+    </section>
+
+    <!-- 4. Validación y créditos -->
+    <section class="card full-width" aria-labelledby="cierre-title">
+      <h2 id="cierre-title">4. Errores que evita la app y responsabilidades</h2>
+      <div class="context-grid">
+        <article class="info-box">
+          <h3>Validaciones automáticas</h3>
+          <ul class="clean-list">
+            <li><strong>Litros cero o negativos (V ≤ 0):</strong> no tiene sentido preparar 0 litros o litros negativos.</li>
+            <li><strong>Más de 10 litros (V &gt; 10 L):</strong> avisa que excede la capacidad del recipiente del laboratorio.</li>
+            <li><strong>Concentración inválida (C ≤ 0) o campos vacíos:</strong> bloquea el cálculo y muestra un mensaje claro.</li>
+          </ul>
+        </article>
+        <article class="info-box">
+          <h3>Responsabilidades del equipo</h3>
+          <ul class="clean-list">
+            <li><strong>Entrevista y contexto laboral:</strong> Benjamin Morales Yañez</li>
+            <li><strong>Modelo matemático y ficha:</strong> Benjamin Morales Yañez</li>
+            <li><strong>Diseño HTML5 / CSS3:</strong> Benjamin Morales Yañez</li>
+            <li><strong>Programación JavaScript y pruebas:</strong> Benjamin Morales Yañez</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>«Más allá de la Fórmula» · Benjamin Morales Yañez.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
